@@ -12,7 +12,7 @@ function createTaskFolder(taskFolder) {
     folder.dataset.id = taskFolder.id;
 
     folderTitle.addEventListener("click", e => {
-
+        PubSub.publish(SIDEBAR_FOLDER, taskFolder);
     });
 
     folder.append(folderTitle);
@@ -55,8 +55,8 @@ function createSideBar() {
         });
         sideBar.appendChild(taskFolder);
     });
-
-    document.querySelector("#content").appendChild(sideBar);
+    
+    return sideBar;
 }
 
 export { createSideBar };

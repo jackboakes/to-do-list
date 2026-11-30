@@ -1,5 +1,6 @@
 import "./base.css";
 
+import PubSub from 'pubsub-js';
 import { state, SIDEBAR_FOLDER, SIDEBAR_TASK } from "./modules/state.js";
 import { TaskFolder } from "./modules/taskfolder.js";
 import { createSideBar } from "./modules/sidebar/sidebar.js";
@@ -27,11 +28,19 @@ function initialise() {
     hobbies.addTask("Clean Musket", "");
     state.taskFolders.push(hobbies);
 
+    PubSub.subscribe(SIDEBAR_FOLDER, function(msg, data){
+        data.addTask("Test task", "Placeholder");
+        const sideBar = createSideBar();
+        const content = document.querySelector("#content");
+        content.removeChild(document.querySelector(".side-bar"));
+        content.insertBefore(sideBar, content.firstChild);
+    });
+
     PubSub.subscribe(SIDEBAR_TASK, function(msg, data) {
         createTaskPanel(data);
     });
 
-    createSideBar();
+    document.querySelector("#content").appendChild(createSideBar());
     createMainPanel();
     createTaskPanel(stringBow);
 }
