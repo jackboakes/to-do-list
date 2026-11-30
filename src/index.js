@@ -28,12 +28,30 @@ function initialise() {
     hobbies.addTask("Clean Musket", "");
     state.taskFolders.push(hobbies);
 
-    PubSub.subscribe(SIDEBAR_FOLDER, function(msg, data){
-        data.addTask("Test task", "Placeholder");
-        const sideBar = createSideBar();
-        const content = document.querySelector("#content");
-        content.removeChild(document.querySelector(".side-bar"));
-        content.insertBefore(sideBar, content.firstChild);
+    PubSub.subscribe(SIDEBAR_FOLDER, function(msg, data) {
+        const taskNameInput = document.createElement("input");
+        taskNameInput.type = "text";
+        taskNameInput.id = "folderName";
+        taskNameInput.placeholder = "New task";
+        
+        const taskNameForm = document.createElement("form");
+        taskNameForm.addEventListener("submit", e =>
+        {
+            e.preventDefault();
+            const name = taskNameInput.value.trim();
+            taskNameForm.remove();
+
+            if (name) {
+                data.taskFolder.addTask(name, "");
+                const content = document.querySelector("#content");
+                content.removeChild(content.firstChild);
+                content.insertBefore(createSideBar(), content.firstChild);
+            }
+        });
+
+        taskNameForm.appendChild(taskNameInput);
+        data.folder.appendChild(taskNameForm);
+        taskNameInput.focus();
     });
 
     PubSub.subscribe(SIDEBAR_TASK, function(msg, data) {

@@ -12,7 +12,7 @@ function createTaskFolder(taskFolder) {
     folder.dataset.id = taskFolder.id;
 
     folderTitle.addEventListener("click", e => {
-        PubSub.publish(SIDEBAR_FOLDER, taskFolder);
+        PubSub.publish(SIDEBAR_FOLDER, { folder , taskFolder });
     });
 
     folder.append(folderTitle);
