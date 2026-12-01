@@ -67,3 +67,7 @@ body {
 #content {
     display: flex;
 }
+
+input[type="text"]{
+    width: 100%;
+}

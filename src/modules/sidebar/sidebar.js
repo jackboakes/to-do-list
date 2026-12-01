@@ -1,4 +1,5 @@
 import "./sidebar.css";
+import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import { state, SIDEBAR_FOLDER, SIDEBAR_TASK } from "../state.js";
 import PubSub from 'pubsub-js';
 
@@ -7,15 +8,22 @@ function createTaskFolder(taskFolder) {
     folderTitle.innerText = taskFolder.title;
     folderTitle.classList.add("task-folder-title");
 
+    const add = document.createElement("img");
+    add.classList.add("task-folder-add-btn");
+    add.src = addIcon;
+    add.addEventListener("click", e => {
+        PubSub.publish(SIDEBAR_FOLDER, { folder , taskFolder });
+    });
+
+    const taskFolderRow = document.createElement("div");
+    taskFolderRow.classList.add("task-folder-row");
+    taskFolderRow.append(folderTitle, add);
+
     const folder = document.createElement("div");
     folder.classList.add("task-folder");
     folder.dataset.id = taskFolder.id;
 
-    folderTitle.addEventListener("click", e => {
-        PubSub.publish(SIDEBAR_FOLDER, { folder , taskFolder });
-    });
-
-    folder.append(folderTitle);
+    folder.appendChild(taskFolderRow);
     return folder;
 }
 
