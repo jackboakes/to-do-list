@@ -9,9 +9,16 @@ class SubTaskItem {
 class SubTask {
     title;
     checked = false;
+    items = [];
     constructor(title) {
         this.id = crypto.randomUUID();
         this.title = title;
+    }
+
+    addItem(title) {
+        const item = new SubTaskItem(title);
+        this.items.push(item);
+        return item;
     }
 }
 

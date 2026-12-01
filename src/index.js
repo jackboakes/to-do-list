@@ -1,7 +1,7 @@
 import "./base.css";
 
 import PubSub from 'pubsub-js';
-import { state, SIDEBAR_FOLDER, SIDEBAR_TASK } from "./modules/state.js";
+import { state, SIDEBAR_FOLDER, SIDEBAR_TASK, TASKPANEL_TASK } from "./modules/state.js";
 import { TaskFolder } from "./modules/taskfolder.js";
 import { createSideBar } from "./modules/sidebar/sidebar.js";
 import { createMainPanel } from "./modules/mainpanel/mainpanel.js";
@@ -31,9 +31,8 @@ function initialise() {
     PubSub.subscribe(SIDEBAR_FOLDER, function(msg, data) {
         const taskNameInput = document.createElement("input");
         taskNameInput.type = "text";
-        taskNameInput.id = "folderName";
         taskNameInput.placeholder = "New task";
-        
+
         const taskNameForm = document.createElement("form");
         taskNameForm.addEventListener("submit", e =>
         {
@@ -56,6 +55,28 @@ function initialise() {
 
     PubSub.subscribe(SIDEBAR_TASK, function(msg, data) {
         createTaskPanel(data);
+    });
+
+    PubSub.subscribe(TASKPANEL_TASK, function(msg, data) {
+        const subTaskInput = document.createElement("input");
+        subTaskInput.type = "text";
+        subTaskInput.placeholder = "New item";
+
+        const subTaskForm = document.createElement("form");
+        subTaskForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const name = subTaskInput.value.trim();
+            subTaskForm.remove();
+
+            if(name) {
+                data.subTask.addItem(name);
+                createTaskPanel(data.task);
+            }
+        });
+
+        subTaskForm.appendChild(subTaskInput);
+        data.newSubTask.insertAdjacentElement("afterend", subTaskForm);
+        subTaskInput.focus();
     });
 
     document.querySelector("#content").appendChild(createSideBar());

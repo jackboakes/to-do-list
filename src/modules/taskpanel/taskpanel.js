@@ -1,5 +1,13 @@
 import "./taskpanel.css";
-import { state } from "../state.js";
+import { state, TASKPANEL_TASK } from "../state.js";
+import PubSub from 'pubsub-js';
+
+function createItem(item) {
+    const itemTitle = document.createElement("h3");
+    itemTitle.innerHTML = item.title;
+
+    return itemTitle;
+}
 
 function createTask(task) {
     const taskTitle = document.createElement("h2");
@@ -22,9 +30,14 @@ function createTaskPanel(task) {
     taskView.classList.add("task-panel");
     taskView.append(title, description);
 
-    task.subTasks.forEach((subTask) =>{
+    task.subTasks.forEach((subTask) => {
         const newSubTask = createTask(subTask);
+        newSubTask.addEventListener("click", e => {
+            PubSub.publish(TASKPANEL_TASK, {task, subTask, newSubTask });
+        });
+        
         taskView.appendChild(newSubTask);
+        newSubTask.after(...subTask.items.map(createItem));
     });
 
     document.querySelector(".main-panel").innerText = "";
