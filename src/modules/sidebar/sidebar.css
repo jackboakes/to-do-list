@@ -62,7 +62,6 @@
 
 .task-folder {
     margin-bottom: 40px;
-    padding-bottom: 5px;
     border-bottom: solid 1px white;
 }
 
@@ -79,7 +78,14 @@
     justify-content: space-between;
     border-bottom: solid 1px white;
     padding-bottom: 5px;
-    margin-bottom: 5px;
+}
+
+.task-folder-row + .side-bar-task {
+    padding-top: 5px;
+}
+
+.task-folder > .side-bar-task:last-child {
+    padding-bottom: 5px;
 }
 
 .task-folder-add-btn {
