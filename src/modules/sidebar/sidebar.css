@@ -2,6 +2,7 @@
     background-color: var(--blue);
     height: 100vh;
     padding-block: 24px;
+    padding-inline: 5px;
     color: white;
     min-width: 280px;
 }
@@ -10,7 +11,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
-    padding-inline: 10px;
+    padding-inline: 5px;
     margin-bottom: 40px;
 }
 
@@ -24,17 +25,17 @@
     aspect-ratio: 1;
 }
 
-
 .add-folder-btn {
     display: flex;
     align-items: center;
+    width: 100%;
     background-color: transparent;
     color: white;
     font-family: var(--font);
     font-size: inherit;
     text-align: left;
+
     padding-inline: 10px;
-    width: 100%;
     padding-block: 4px;
 }
 
@@ -43,7 +44,7 @@
     display: inline-block;
     width: 20px;
     height: 20px;
-    margin-right: 6px;
+    margin-right: 8px;
     margin-top: -2px;
     background-image: url("../../icons/add_20dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg");
 }
@@ -91,12 +92,14 @@
 
 .task-folder-add-btn::before {
     background-color: var(--blue-accent);
+    box-shadow: none;
 }
 
 .task-folder-add-btn::after {
     background-color: var(--blue-accent);
     color: white;
     text-shadow: none;
+    box-shadow: none;
 }
 
 .task-folder-row:hover .task-folder-add-btn {

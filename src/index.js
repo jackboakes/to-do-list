@@ -43,9 +43,7 @@ function initialise() {
 
             if (name) {
                 data.taskFolder.addTask(name, "");
-                const content = document.querySelector("#content");
-                content.removeChild(content.firstChild);
-                content.insertBefore(createSideBar(), content.firstChild);
+                document.querySelector(".side-bar").replaceWith(createSideBar());
             }
         });
 

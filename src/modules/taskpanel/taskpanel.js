@@ -4,7 +4,7 @@ import PubSub from 'pubsub-js';
 
 function createItem(item) {
     const itemTitle = document.createElement("h3");
-    itemTitle.innerHTML = item.title;
+    itemTitle.innerText = item.title;
 
     return itemTitle;
 }
@@ -39,9 +39,8 @@ function createTaskPanel(task) {
         taskView.appendChild(newSubTask);
         newSubTask.after(...subTask.items.map(createItem));
     });
-
-    document.querySelector(".main-panel").innerText = "";
-    document.querySelector(".main-panel").appendChild(taskView);
+    
+    document.querySelector(".main-panel").replaceChildren(taskView);
 }
 
 export { createTaskPanel };

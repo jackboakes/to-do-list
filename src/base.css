@@ -71,6 +71,7 @@ body {
 
 input[type="text"]{
     width: 100%;
+    max-width: 65ch;
     padding: 2px;
     border: solid 1px white;
     outline: solid 1px #6F94E8;
