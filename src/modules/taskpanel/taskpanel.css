@@ -15,7 +15,9 @@
     margin-top: 50px;
 }
 
-.task-panel-task-title {
+.task-panel-task-title-row {
+    display: flex;
+    justify-content: space-between;
     font-weight: 600;
     padding-bottom: 5px;
     margin-bottom: 5px;

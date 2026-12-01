@@ -15,8 +15,8 @@ function createTaskFolder(taskFolder) {
 
     const add = document.createElement("button");
     add.classList.add("task-folder-add-btn", "hint--bottom", "hint--no-animate");
-    add.dataset.hint = "Add task...";
-    add.setAttribute("aria-label", "Add task");
+    add.dataset.hint = "Add Task...";
+    add.setAttribute("aria-label", "Add Task");
     add.appendChild(icon);
     add.addEventListener("click", e => {
         PubSub.publish(SIDEBAR_FOLDER, { folder, taskFolder });
