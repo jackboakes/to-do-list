@@ -1,5 +1,6 @@
 import "./sidebar.css";
 import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
+import userAvatar from "../../images/user-avatar.jpg";
 import { state, SIDEBAR_FOLDER, SIDEBAR_TASK } from "../state.js";
 import PubSub from 'pubsub-js';
 
@@ -8,11 +9,17 @@ function createTaskFolder(taskFolder) {
     folderTitle.innerText = taskFolder.title;
     folderTitle.classList.add("task-folder-title");
 
-    const add = document.createElement("img");
-    add.classList.add("task-folder-add-btn");
-    add.src = addIcon;
+    const icon = document.createElement("img");
+    icon.src = addIcon;
+    icon.alt = "";
+
+    const add = document.createElement("button");
+    add.classList.add("task-folder-add-btn", "hint--bottom", "hint--no-animate");
+    add.dataset.hint = "Add task...";
+    add.setAttribute("aria-label", "Add task");
+    add.appendChild(icon);
     add.addEventListener("click", e => {
-        PubSub.publish(SIDEBAR_FOLDER, { folder , taskFolder });
+        PubSub.publish(SIDEBAR_FOLDER, { folder, taskFolder });
     });
 
     const taskFolderRow = document.createElement("div");
@@ -47,7 +54,11 @@ function createSideBar() {
     const title = document.createElement("p");
     title.classList.add("side-bar-title");
     title.innerText = "Jack Boakes";
-    header.appendChild(title);
+    const avatar = document.createElement("img");
+    avatar.classList.add("side-bar-avatar");
+    avatar.src = userAvatar;
+    avatar.width = "36";
+    header.append(avatar, title);
 
     const addButton = document.createElement("button");
     addButton.innerText = "+ Add task folder";

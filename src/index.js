@@ -1,6 +1,7 @@
 import "./base.css";
 
 import PubSub from 'pubsub-js';
+import 'hint.css/hint.min.css';
 import { state, SIDEBAR_FOLDER, SIDEBAR_TASK, TASKPANEL_TASK } from "./modules/state.js";
 import { TaskFolder } from "./modules/taskfolder.js";
 import { createSideBar } from "./modules/sidebar/sidebar.js";

@@ -6,13 +6,26 @@
     min-width: 280px;
 }
 
+.side-bar header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-inline: 10px;
+    margin-bottom: 40px;
+}
+
 .side-bar-title {
+    font-weight: 600;
+    font-size: 18px;
     white-space: nowrap;
+}
+
+.side-bar-avatar {
+    aspect-ratio: 1;
 }
 
 .side-bar button {
     display: block;
-    width: 100%;
     background-color: transparent;
     color: white;
     font-family: var(--font);
@@ -23,6 +36,7 @@
 .side-bar-task {
     display: flex;
     justify-content: space-between;
+    padding-block: 2px;
 }
 
 .task-folder {
@@ -37,6 +51,7 @@
 
 .task-folder-title {
     font-weight: 600;
+    margin-bottom: 2px;
 }
 
 .task-folder-row {
@@ -46,6 +61,14 @@
 
 .task-folder-add-btn {
     display: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
 }
 
 .task-folder-row:hover .task-folder-add-btn {
