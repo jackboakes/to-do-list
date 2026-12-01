@@ -60,8 +60,12 @@ function createSideBar() {
     avatar.width = "36";
     header.append(avatar, title);
 
+    const icon = document.createElement("img");
+    icon.src = addIcon;
+
     const addButton = document.createElement("button");
-    addButton.innerText = "+ Add task folder";
+    addButton.classList.add("add-folder-btn");
+    addButton.innerText = "Add Folder";
 
     const sideBar = document.createElement("div");
     sideBar.classList.add("side-bar");

@@ -24,13 +24,32 @@
     aspect-ratio: 1;
 }
 
-.side-bar button {
-    display: block;
+
+.add-folder-btn {
+    display: flex;
+    align-items: center;
     background-color: transparent;
     color: white;
     font-family: var(--font);
     font-size: inherit;
     text-align: left;
+    padding-inline: 10px;
+    width: 100%;
+    padding-block: 4px;
+}
+
+.add-folder-btn::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    margin-top: -2px;
+    background-image: url("../../icons/add_20dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg");
+}
+
+.add-folder-btn:hover {
+    background-color: var(--blue-accent);
 }
 
 .side-bar-task {
@@ -71,11 +90,11 @@
 }
 
 .task-folder-add-btn::before {
-    background-color: #6F94E8;
+    background-color: var(--blue-accent);
 }
 
 .task-folder-add-btn::after {
-    background-color: #6F94E8;
+    background-color: var(--blue-accent);
     color: white;
     text-shadow: none;
 }
@@ -89,6 +108,6 @@
 }
 
 .side-bar-task:hover {
-    background-color: #6F94E8;
+    background-color: var(--blue-accent);
     cursor: pointer;
 }
