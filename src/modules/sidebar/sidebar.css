@@ -2,7 +2,6 @@
     background-color: var(--blue);
     height: 100vh;
     padding-block: 24px;
-    padding-inline: 5px;
     color: white;
     min-width: 280px;
 }
@@ -37,6 +36,7 @@
 
     padding-inline: 10px;
     padding-block: 4px;
+    margin-bottom: 40px;
 }
 
 .add-folder-btn::before {
@@ -57,11 +57,12 @@
     display: flex;
     justify-content: space-between;
     padding-block: 2px;
+    margin-bottom: 1px;
 }
 
 .task-folder {
-    margin-top: 40px;
-    padding-bottom: 10px;
+    margin-bottom: 40px;
+    padding-bottom: 5px;
     border-bottom: solid 1px white;
 }
 
@@ -71,12 +72,14 @@
 
 .task-folder-title {
     font-weight: 600;
-    margin-bottom: 2px;
 }
 
 .task-folder-row {
     display: flex;
     justify-content: space-between;
+    border-bottom: solid 1px white;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
 }
 
 .task-folder-add-btn {

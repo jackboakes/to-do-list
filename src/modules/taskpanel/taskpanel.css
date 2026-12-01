@@ -1,6 +1,7 @@
 .task-panel {
     background-color: var(--blue);
-    width: 100%;
+    width: 130ch;
+    min-width: 65ch;
     height: 100%;
     padding: 24px;
 }

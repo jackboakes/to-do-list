@@ -36,7 +36,7 @@ function createTaskFolder(taskFolder) {
 
 function createTask(task) {
     const title = document.createElement("p");
-    title.innerText = `- ${task.title}`;
+    title.innerText = task.title;
 
     const sidebarTask = document.createElement("div");
     sidebarTask.classList.add("side-bar-task");
