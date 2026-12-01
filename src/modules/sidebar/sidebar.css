@@ -10,7 +10,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
-    padding-inline: 5px;
+    padding-inline: 10px;
     margin-bottom: 40px;
 }
 
@@ -80,6 +80,10 @@
     padding-bottom: 5px;
 }
 
+.task-folder-row:last-child {
+    border-bottom: none;
+}
+
 .task-folder-row + .side-bar-task {
     padding-top: 5px;
 }
@@ -122,4 +126,17 @@
 .side-bar-task:hover {
     background-color: var(--blue-accent);
     cursor: pointer;
+}
+
+.side-bar form input {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.side-bar > form {
+    padding-inline: 10px;
+}
+
+.task-folder-row + form input {
+    margin-top: 5px;
 }
