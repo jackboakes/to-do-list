@@ -24,3 +24,8 @@
     margin-bottom: 5px;
     border-bottom: solid 1px white;
 }
+
+.task-panel-icon-list {
+    display: flex;
+    gap: 4px;
+}
