@@ -60,7 +60,6 @@
 }
 
 .task-folder-add-btn {
-    display: none;
     border: none;
     background: transparent;
     padding: 0;
@@ -69,6 +68,16 @@
     align-items: center;
     justify-content: center;
     width: fit-content;
+}
+
+.task-folder-add-btn::before {
+    background-color: #6F94E8;
+}
+
+.task-folder-add-btn::after {
+    background-color: #6F94E8;
+    color: white;
+    text-shadow: none;
 }
 
 .task-folder-row:hover .task-folder-add-btn {
