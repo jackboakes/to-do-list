@@ -1,7 +1,7 @@
 import "./sidebar.css";
 import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import userAvatar from "../../images/user-avatar.jpg";
-import { state, SIDEBAR_FOLDER, SIDEBAR_TASK } from "../state.js";
+import { state, SIDEBAR_ADD_FOLDER, SIDEBAR_FOLDER, SIDEBAR_TASK } from "../state.js";
 import PubSub from 'pubsub-js';
 
 function createTaskFolder(taskFolder) {
@@ -60,12 +60,12 @@ function createSideBar() {
     avatar.width = "36";
     header.append(avatar, title);
 
-    const icon = document.createElement("img");
-    icon.src = addIcon;
-
     const addButton = document.createElement("button");
     addButton.classList.add("add-folder-btn");
     addButton.innerText = "Add Folder";
+    addButton.addEventListener("click", e =>{
+        PubSub.publish(SIDEBAR_ADD_FOLDER);
+    });
 
     const sideBar = document.createElement("div");
     sideBar.classList.add("side-bar");
