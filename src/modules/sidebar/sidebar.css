@@ -115,14 +115,6 @@
     box-shadow: none;
 }
 
-.task-folder-row:hover .task-folder-add-btn {
-    display: flex;
-}
-
-.task-folder-add-btn:hover {
-    cursor: pointer;
-}
-
 .side-bar-task:hover {
     background-color: var(--blue-accent);
     cursor: pointer;

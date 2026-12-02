@@ -69,13 +69,13 @@ function createTaskPanel(task) {
     taskView.append(title, description);
 
     task.subTasks.forEach((subTask) => {
-        const newSubTask = createSubTask(subTask, () =>
-            PubSub.publish(TASKPANEL_TASK, { task, subTask, newSubTask })
-        );
-
         const itemContainer = document.createElement("div");
         itemContainer.classList.add("task-panel-item-container");
         itemContainer.append(...subTask.items.map(createItem));
+
+        const newSubTask = createSubTask(subTask, () =>
+            PubSub.publish(TASKPANEL_TASK, { task, subTask, itemContainer })
+        );
 
         newSubTask.appendChild(itemContainer);
         taskView.appendChild(newSubTask);

@@ -8,15 +8,19 @@ function createInlineForm({ placeholder, className, mount, onSubmit }) {
         form.classList.add(className);
     }
 
-    let submitted = false;
+    let closed = false;
+    function close() {
+        if (closed) return;
+        closed = true;
+        form.remove();
+    }
+
     function submit() {
-        if(!submitted) {
-            submitted = true;
-            const name = input.value.trim();
-            form.remove();
-            if(name) {
-                onSubmit(name);
-            }
+        if (closed) return;
+        const name = input.value.trim();
+        close();
+        if (name) {
+            onSubmit(name);
         }
     }
 
@@ -25,7 +29,13 @@ function createInlineForm({ placeholder, className, mount, onSubmit }) {
         submit();
     });
 
-    input.addEventListener("blur", submit);
+    input.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            close();
+        }
+    });
+
+    input.addEventListener("blur", close);
 
     form.appendChild(input);
     mount(form);

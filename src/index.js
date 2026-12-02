@@ -48,7 +48,7 @@ function initialise() {
     PubSub.subscribe(TASKPANEL_TASK, (msg, data) => {
         createInlineForm({
             placeholder: "New Item...",
-            mount: form => data.newSubTask.insertAdjacentElement("afterend", form),
+            mount: form => data.itemContainer.appendChild(form),
             onSubmit: name => {
                 data.subTask.addItem(name);
                 createTaskPanel(data.task);
