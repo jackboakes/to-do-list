@@ -31,7 +31,7 @@ function initialise() {
     state.taskFolders.push(hobbies);
 
     PubSub.subscribe(SIDEBAR_TASK, function(msg, data) {
-        createTaskPanel(data);
+        document.querySelector(".main-panel").replaceChildren(createTaskPanel(data));
     });
 
     PubSub.subscribe(SIDEBAR_FOLDER, (msg, data) => {
@@ -68,9 +68,10 @@ function initialise() {
         });
     });
 
-    document.querySelector("#content").appendChild(createSideBar());
-    createMainPanel();
-    createTaskPanel(stringBow);
+    const content = document.querySelector("#content");
+    const mainPanel = createMainPanel();
+    mainPanel.replaceChildren(createTaskPanel(stringBow));
+    content.append(createSideBar(), mainPanel);
 }
 
 initialise();

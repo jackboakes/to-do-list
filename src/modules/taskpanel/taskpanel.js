@@ -64,9 +64,9 @@ function createTaskPanel(task) {
     const description = document.createElement("p");
     description.innerText = task.description;
 
-    const taskView = document.createElement("div");
-    taskView.classList.add("task-panel");
-    taskView.append(title, description);
+    const taskPanel = document.createElement("div");
+    taskPanel.classList.add("task-panel");
+    taskPanel.append(title, description);
 
     task.subTasks.forEach((subTask) => {
         const itemContainer = document.createElement("div");
@@ -78,10 +78,10 @@ function createTaskPanel(task) {
         );
 
         newSubTask.appendChild(itemContainer);
-        taskView.appendChild(newSubTask);
+        taskPanel.appendChild(newSubTask);
     });
 
-    document.querySelector(".main-panel").replaceChildren(taskView);
+    return taskPanel;
 }
 
 export { createTaskPanel };
