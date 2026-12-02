@@ -16,7 +16,7 @@ function createItem(item) {
     return itemTitle;
 }
 
-function createSubTask(subTask, onAdd) {
+function createSubTask(subTask, onAdd, onRemove) {
     const taskTitle = document.createElement("h2");
     taskTitle.textContent = subTask.title;
     taskTitle.classList.add("task-panel-task-title");
@@ -27,20 +27,24 @@ function createSubTask(subTask, onAdd) {
     const add = createIconButton(addIcon, "Add Item", "Add Item...");
     const up = createIconButton(upIcon, "Move Up");
     const down = createIconButton(downIcon, "Move Down");
-    const remove = createIconButton(removeIcon, "Remove Item");
+    const remove = createIconButton(removeIcon, "Remove Subtask");
 
     const iconList = document.createElement("div");
     iconList.classList.add("task-panel-icon-list");
-
     iconList.append(add, up, down, remove);
+
+    const itemContainer = document.createElement("div");
+    itemContainer.classList.add("task-panel-item-container");
+    itemContainer.append(...subTask.items.map(createItem));
 
     const newSubTask = document.createElement("div");
     newSubTask.classList.add("task-panel-task");
 
-    add.addEventListener("click", () => onAdd(newSubTask));
-    
+    add.addEventListener("click", () => onAdd(itemContainer));
+    remove.addEventListener("click", onRemove);
+
     taskTitleRow.append(taskTitle, iconList);
-    newSubTask.appendChild(taskTitleRow);
+    newSubTask.append(taskTitleRow, itemContainer);
 
     return newSubTask;
 }
@@ -48,6 +52,7 @@ function createSubTask(subTask, onAdd) {
 function createTaskPanel(task) {
     const title = document.createElement("h1");
     title.textContent = task.title;
+
     const description = document.createElement("p");
     description.textContent = task.description;
 
@@ -55,22 +60,23 @@ function createTaskPanel(task) {
     taskPanel.classList.add("task-panel");
     taskPanel.append(title, description);
 
-    task.subTasks.forEach((subTask) => {
-        const itemContainer = document.createElement("div");
-        itemContainer.classList.add("task-panel-item-container");
-        itemContainer.append(...subTask.items.map(createItem));
+    task.subTasks.forEach(subTask => {
+        const newSubTask = createSubTask(
+            subTask,
+            itemContainer => {
+                createInlineForm({
+                    placeholder: "New Item...",
+                    mount: form => itemContainer.appendChild(form),
+                    onSubmit: itemTitle => {
+                        PubSub.publish(EVENTS.SUBTASK_ITEM_ADD, { task, subTask, title: itemTitle });
+                    },
+                });
+            },
+            () => {
+                PubSub.publish(EVENTS.SUBTASK_REMOVE, { task, subTask });
+            }
+        );
 
-        const newSubTask = createSubTask(subTask, () => {
-            createInlineForm({
-                placeholder: "New Item...",
-                mount: form => itemContainer.appendChild(form),
-                onSubmit: itemTitle => {
-                    PubSub.publish(EVENTS.SUBTASK_ITEM_ADD, { task, subTask, title: itemTitle });
-                },
-            });
-        });
-
-        newSubTask.appendChild(itemContainer);
         taskPanel.appendChild(newSubTask);
     });
 

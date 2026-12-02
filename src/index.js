@@ -52,6 +52,11 @@ function initialise() {
         state.taskFolders.push(new TaskFolder(title));
         document.querySelector(".side-bar").replaceWith(createSideBar());
     });
+
+    PubSub.subscribe(EVENTS.SUBTASK_REMOVE, (msg, { task, subTask}) => {
+        task.removeSubTask(subTask.id);
+        mainPanel.replaceChildren(createTaskPanel(task));
+    });
 }
 
 initialise();

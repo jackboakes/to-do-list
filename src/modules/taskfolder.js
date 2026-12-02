@@ -10,6 +10,7 @@ class SubTask {
     title;
     checked = false;
     items = [];
+    id;
     constructor(title) {
         this.id = crypto.randomUUID();
         this.title = title;
@@ -36,6 +37,10 @@ class Task {
         const subTask = new SubTask(title);
         this.subTasks.push(subTask);
         return subTask;
+    }
+
+    removeSubTask(id) {
+        this.subTasks = this.subTasks.filter(subTask => subTask.id !== id);
     }
 }
 
