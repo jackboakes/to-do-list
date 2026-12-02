@@ -1,5 +1,6 @@
 import "./sidebar.css";
 import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
+import addFolderIcon from "../../icons/add_20dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import userAvatar from "../../images/user-avatar.jpg";
 import { state, EVENTS } from "../state.js";
 import { createIconButton } from "../iconbutton/iconbutton.js";
@@ -65,10 +66,16 @@ function createSideBar() {
     avatar.height = 36;
     header.append(avatar, title);
 
+    const addFolderImg = document.createElement("img");
+    addFolderImg.src = addFolderIcon;
+    addFolderImg.alt = "";
+    addFolderImg.width = 20;
+    addFolderImg.height = 20;
+
     const addButton = document.createElement("button");
     addButton.type = "button";
     addButton.classList.add("add-folder-btn");
-    addButton.textContent = "Add Folder";
+    addButton.append(addFolderImg, "Add Folder");
 
     const sideBar = document.createElement("div");
     sideBar.classList.add("side-bar");
