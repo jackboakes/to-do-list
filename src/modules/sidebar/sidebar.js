@@ -1,51 +1,54 @@
 import "./sidebar.css";
 import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import userAvatar from "../../images/user-avatar.jpg";
-import { state, SIDEBAR_ADD_FOLDER, SIDEBAR_FOLDER, SIDEBAR_TASK } from "../state.js";
+import { state, EVENTS } from "../state.js";
+import { createIconButton } from "../iconbutton/iconbutton.js";
+import { createInlineForm } from "../inlineform.js";
 import PubSub from 'pubsub-js';
 
 function createTaskFolder(taskFolder) {
     const folderTitle = document.createElement("h2");
-    folderTitle.innerText = taskFolder.title;
+    folderTitle.textContent = taskFolder.title;
     folderTitle.classList.add("task-folder-title");
 
-    const icon = document.createElement("img");
-    icon.src = addIcon;
-    icon.alt = "";
-
-    const add = document.createElement("button");
-    add.classList.add("task-folder-add-btn", "hint--bottom", "hint--no-animate");
-    add.dataset.hint = "Add Task...";
-    add.setAttribute("aria-label", "Add Task");
-    add.appendChild(icon);
-    add.addEventListener("click", e => {
-        PubSub.publish(SIDEBAR_FOLDER, { folder, taskFolder });
-    });
+    const add = createIconButton(addIcon, "Add Task", "Add Task...");
 
     const taskFolderRow = document.createElement("div");
     taskFolderRow.classList.add("task-folder-row");
     taskFolderRow.append(folderTitle, add);
 
+    const taskList = document.createElement("div");
+    taskList.classList.add("task-folder-tasks");
+    taskList.append(...taskFolder.tasks.map(createTask));
+
+    add.addEventListener("click", () => {
+        createInlineForm({
+            placeholder: "New Task...",
+            mount: form => taskList.appendChild(form),
+            onSubmit: title => {
+                PubSub.publish(EVENTS.TASK_ADD, { taskFolder, title });
+            },
+        });
+    });
+
     const folder = document.createElement("div");
     folder.classList.add("task-folder");
     folder.dataset.id = taskFolder.id;
+    folder.append(taskFolderRow, taskList);
 
-    folder.appendChild(taskFolderRow);
     return folder;
 }
 
 function createTask(task) {
-    const title = document.createElement("p");
-    title.innerText = task.title;
-
-    const sidebarTask = document.createElement("div");
+    const sidebarTask = document.createElement("button");
+    sidebarTask.type = "button";
     sidebarTask.classList.add("side-bar-task");
     sidebarTask.dataset.id = task.id;
-    sidebarTask.addEventListener("click", e => {
-        PubSub.publish(SIDEBAR_TASK, task);
+    sidebarTask.textContent = task.title;
+    sidebarTask.addEventListener("click", () => {
+        PubSub.publish(EVENTS.TASK_SELECT, task);
     });
 
-    sidebarTask.append(title);
     return sidebarTask;
 }
 
@@ -53,32 +56,39 @@ function createSideBar() {
     const header = document.createElement("header");
     const title = document.createElement("p");
     title.classList.add("side-bar-title");
-    title.innerText = "Jack Boakes";
+    title.textContent = "Jack Boakes";
     const avatar = document.createElement("img");
     avatar.classList.add("side-bar-avatar");
     avatar.src = userAvatar;
-    avatar.width = "36";
+    avatar.alt = "";
+    avatar.width = 36;
+    avatar.height = 36;
     header.append(avatar, title);
 
     const addButton = document.createElement("button");
+    addButton.type = "button";
     addButton.classList.add("add-folder-btn");
-    addButton.innerText = "Add Folder";
-    addButton.addEventListener("click", e =>{
-        PubSub.publish(SIDEBAR_ADD_FOLDER);
-    });
+    addButton.textContent = "Add Folder";
 
     const sideBar = document.createElement("div");
     sideBar.classList.add("side-bar");
     sideBar.append(header, addButton);
 
-    state.taskFolders.forEach((folder) => {
-        const taskFolder = createTaskFolder(folder);
-        folder.tasks.forEach((task) => {
-            taskFolder.appendChild(createTask(task));
+    addButton.addEventListener("click", () => {
+        createInlineForm({
+            placeholder: "New Folder...",
+            className: "task-folder",
+            mount: form => sideBar.appendChild(form),
+            onSubmit: title => {
+                PubSub.publish(EVENTS.FOLDER_ADD, { title });
+            },
         });
-        sideBar.appendChild(taskFolder);
     });
-    
+
+    state.taskFolders.forEach((folder) => {
+        sideBar.appendChild(createTaskFolder(folder));
+    });
+
     return sideBar;
 }
 

@@ -2,9 +2,13 @@ const state = {
     taskFolders: [],
 };
 
-const SIDEBAR_ADD_FOLDER ="sidebar Add Folder button click";
-const SIDEBAR_FOLDER = "sidebar folder click";
-const SIDEBAR_TASK = "sidebar task click";
-const TASKPANEL_TASK = "task panel click";
+const EVENTS = {
+    FOLDER_ADD: "folder:add",
+    TASK_ADD: "task:add",
+    TASK_SELECT: "task:select",
+    SUBTASK_ITEM_ADD: "subtask-item:add",
+    SUBTASK_MOVE: "subtask:move",
+    SUBTASK_REMOVE: "subtask:remove",
+};
 
-export { state, SIDEBAR_ADD_FOLDER, SIDEBAR_FOLDER, SIDEBAR_TASK, TASKPANEL_TASK };
+export { state, EVENTS };

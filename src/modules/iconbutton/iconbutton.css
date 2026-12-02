@@ -1,0 +1,21 @@
+.icon-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+}
+
+.icon-btn::before {
+    background-color: var(--blue-accent);
+    box-shadow: none;
+}
+
+.icon-btn::after {
+    background-color: var(--blue-accent);
+    color: white;
+    text-shadow: none;
+    box-shadow: none;
+}

@@ -4,43 +4,30 @@ import removeIcon from "../../icons/remove_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz2
 import upIcon from "../../icons/keyboard_arrow_up_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import downIcon from "../../icons/keyboard_arrow_down_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 
-import { state, TASKPANEL_TASK } from "../state.js";
+import { EVENTS } from "../state.js";
+import { createIconButton } from "../iconbutton/iconbutton.js";
+import { createInlineForm } from "../inlineform.js";
 import PubSub from 'pubsub-js';
 
 function createItem(item) {
     const itemTitle = document.createElement("h3");
-    itemTitle.innerText = item.title;
+    itemTitle.textContent = item.title;
 
     return itemTitle;
 }
 
-function createIconButton(iconSrc, toolTipText) {
-    const icon = document.createElement("img");
-    icon.src = iconSrc;
-    icon.alt = "";
-
-    const button = document.createElement("button");
-    button.classList.add("task-folder-add-btn", "hint--bottom", "hint--no-animate");
-    button.dataset.hint = toolTipText;
-    button.setAttribute("aria-label", "Add Item");
-    button.appendChild(icon);
-
-    return button;
-}
-
 function createSubTask(subTask, onAdd) {
     const taskTitle = document.createElement("h2");
-    taskTitle.innerText = subTask.title;
+    taskTitle.textContent = subTask.title;
     taskTitle.classList.add("task-panel-task-title");
 
     const taskTitleRow = document.createElement("div");
     taskTitleRow.classList.add("task-panel-task-title-row");
 
-    const add = createIconButton(addIcon, "Add Item...");
+    const add = createIconButton(addIcon, "Add Item", "Add Item...");
     const up = createIconButton(upIcon, "Move Up");
     const down = createIconButton(downIcon, "Move Down");
     const remove = createIconButton(removeIcon, "Remove Item");
-    
 
     const iconList = document.createElement("div");
     iconList.classList.add("task-panel-icon-list");
@@ -60,9 +47,9 @@ function createSubTask(subTask, onAdd) {
 
 function createTaskPanel(task) {
     const title = document.createElement("h1");
-    title.innerText = task.title;
+    title.textContent = task.title;
     const description = document.createElement("p");
-    description.innerText = task.description;
+    description.textContent = task.description;
 
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
@@ -73,9 +60,15 @@ function createTaskPanel(task) {
         itemContainer.classList.add("task-panel-item-container");
         itemContainer.append(...subTask.items.map(createItem));
 
-        const newSubTask = createSubTask(subTask, () =>
-            PubSub.publish(TASKPANEL_TASK, { task, subTask, itemContainer })
-        );
+        const newSubTask = createSubTask(subTask, () => {
+            createInlineForm({
+                placeholder: "New Item...",
+                mount: form => itemContainer.appendChild(form),
+                onSubmit: itemTitle => {
+                    PubSub.publish(EVENTS.SUBTASK_ITEM_ADD, { task, subTask, title: itemTitle });
+                },
+            });
+        });
 
         newSubTask.appendChild(itemContainer);
         taskPanel.appendChild(newSubTask);

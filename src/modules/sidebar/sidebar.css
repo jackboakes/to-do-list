@@ -56,6 +56,11 @@
 .side-bar-task {
     display: flex;
     justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     padding-block: 2px;
     margin-bottom: 1px;
 }
@@ -65,7 +70,9 @@
     border-bottom: solid 1px white;
 }
 
-.task-folder > * {
+.task-folder-row,
+.side-bar-task,
+.task-folder-tasks form {
     padding-inline: 10px;
 }
 
@@ -76,48 +83,24 @@
 .task-folder-row {
     display: flex;
     justify-content: space-between;
-    border-bottom: solid 1px white;
     padding-bottom: 5px;
 }
 
-.task-folder-row:last-child {
-    border-bottom: none;
+.task-folder-tasks:not(:empty) {
+    border-top: solid 1px white;
 }
 
-.task-folder-row + .side-bar-task {
+.task-folder-tasks > .side-bar-task:first-of-type {
     padding-top: 5px;
 }
 
-.task-folder > .side-bar-task:last-child {
+.task-folder-tasks > .side-bar-task:last-of-type {
     padding-bottom: 5px;
-}
-
-.task-folder-add-btn {
-    border: none;
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-}
-
-.task-folder-add-btn::before {
-    background-color: var(--blue-accent);
-    box-shadow: none;
-}
-
-.task-folder-add-btn::after {
-    background-color: var(--blue-accent);
-    color: white;
-    text-shadow: none;
-    box-shadow: none;
+    margin-bottom: 0;
 }
 
 .side-bar-task:hover {
     background-color: var(--blue-accent);
-    cursor: pointer;
 }
 
 .side-bar form input {
@@ -129,6 +112,7 @@
     padding-inline: 10px;
 }
 
-.task-folder-row + form input {
+.task-folder-tasks form input {
     margin-top: 5px;
 }
+
