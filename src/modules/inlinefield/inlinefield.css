@@ -1,0 +1,19 @@
+input[type="text"],
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 65ch;
+    padding: 2px;
+    padding-left: 4px;
+    border: solid 1px white;
+    outline: solid 1px var(--blue-accent);
+    font: inherit;
+}
+
+textarea {
+    resize: none;
+    field-sizing: content;
+    min-block-size: calc(1lh);
+    max-block-size: calc(18lh);
+    overflow-y: auto;
+}

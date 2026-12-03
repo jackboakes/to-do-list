@@ -6,7 +6,7 @@ import downIcon from "../../icons/keyboard_arrow_down_18dp_FFFFFF_FILL0_wght400_
 
 import { EVENTS } from "../state.js";
 import { createIconButton } from "../iconbutton/iconbutton.js";
-import { createInlineForm } from "../inlineform.js";
+import { createInlineTextInput, createInlineTextArea } from "../inlinefield/inlinefield.js";
 import PubSub from 'pubsub-js';
 
 function createItem(item) {
@@ -53,24 +53,30 @@ function createTaskPanel(task) {
     const title = document.createElement("h1");
     title.textContent = task.title;
 
-    const description = document.createElement("p");
-    if(task.description === "") {
-        description.textContent = "Add a description...";
-    }
-    else {
-        description.textContent = task.description;
-    }
-    
-
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
-    taskPanel.append(title, description);
+    taskPanel.append(title);
+
+    if (task.description === "") {
+        createInlineTextArea({
+            placeholder: "Add a description...",
+            mount: form => taskPanel.appendChild(form),
+            onSubmit: description => {
+                PubSub.publish(EVENTS.TASK_DESCRIPTION_SET, { task, description });
+            },
+        });
+    }
+    else {
+        const description = document.createElement("p");
+        description.textContent = task.description;
+        taskPanel.appendChild(description);
+    }
 
     task.subTasks.forEach(subTask => {
         const newSubTask = createSubTask(
             subTask,
             itemContainer => {
-                createInlineForm({
+                createInlineTextInput({
                     placeholder: "New Item...",
                     mount: form => itemContainer.appendChild(form),
                     onSubmit: itemTitle => {

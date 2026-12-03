@@ -12,7 +12,7 @@ function initialise() {
     const today = new TaskFolder("Today");
     today.addTask("Partake in the day", "Keep today simple. Check in with yourself and take a moment to manage your stress.");
 
-    const stringBow = today.addTask("String Odysseus Bow", "String the bow to win back your wife Penelope.");
+    const stringBow = today.addTask("String Odysseus Bow", "");
     stringBow.addSubTask("Take the bow into your hands");
     stringBow.addSubTask("Inspect and prepare the bow");
     stringBow.addSubTask("Bend the bow with ease");
@@ -55,6 +55,11 @@ function initialise() {
 
     PubSub.subscribe(EVENTS.SUBTASK_REMOVE, (msg, { task, subTask}) => {
         task.removeSubTask(subTask.id);
+        mainPanel.replaceChildren(createTaskPanel(task));
+    });
+
+    PubSub.subscribe(EVENTS.TASK_DESCRIPTION_SET, (msg, { task, description }) => {
+        task.description = description;
         mainPanel.replaceChildren(createTaskPanel(task));
     });
 }

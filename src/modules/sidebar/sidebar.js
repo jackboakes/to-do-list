@@ -4,7 +4,7 @@ import addFolderIcon from "../../icons/add_20dp_FFFFFF_FILL0_wght400_GRAD0_opsz2
 import userAvatar from "../../images/user-avatar.jpg";
 import { state, EVENTS } from "../state.js";
 import { createIconButton } from "../iconbutton/iconbutton.js";
-import { createInlineForm } from "../inlineform.js";
+import { createInlineTextInput } from "../inlinefield/inlinefield.js";
 import PubSub from 'pubsub-js';
 
 function createTaskFolder(taskFolder) {
@@ -23,7 +23,7 @@ function createTaskFolder(taskFolder) {
     taskList.append(...taskFolder.tasks.map(createTask));
 
     add.addEventListener("click", () => {
-        createInlineForm({
+        createInlineTextInput({
             placeholder: "New Task...",
             mount: form => taskList.appendChild(form),
             onSubmit: title => {
@@ -82,7 +82,7 @@ function createSideBar() {
     sideBar.append(header, addButton);
 
     addButton.addEventListener("click", () => {
-        createInlineForm({
+        createInlineTextInput({
             placeholder: "New Folder...",
             className: "task-folder",
             mount: form => sideBar.appendChild(form),
