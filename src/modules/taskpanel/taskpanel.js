@@ -54,7 +54,13 @@ function createTaskPanel(task) {
     title.textContent = task.title;
 
     const description = document.createElement("p");
-    description.textContent = task.description;
+    if(task.description === "") {
+        description.textContent = "Add a description...";
+    }
+    else {
+        description.textContent = task.description;
+    }
+    
 
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
