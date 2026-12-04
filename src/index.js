@@ -62,6 +62,11 @@ function initialise() {
         task.description = description;
         mainPanel.replaceChildren(createTaskPanel(task));
     });
+
+    PubSub.subscribe(EVENTS.SUBTASK_MOVE, (msg, { direction, task, subTask }) => {
+        task.moveSubTask(subTask.id, direction);
+        mainPanel.replaceChildren(createTaskPanel(task));
+    });
 }
 
 initialise();

@@ -42,6 +42,17 @@ class Task {
     removeSubTask(id) {
         this.subTasks = this.subTasks.filter(subTask => subTask.id !== id);
     }
+
+    moveSubTask(id, direction) {
+        const idx = this.subTasks.findIndex(subTask => subTask.id === id);
+        if (idx !== -1) {
+            const length = this.subTasks.length;
+            const move = direction === "up" ? -1 : 1;
+            const target = (idx + move + length) % length;
+
+            [this.subTasks[idx], this.subTasks[target]] = [this.subTasks[target], this.subTasks[idx]];
+        }
+    }
 }
 
 class TaskFolder {

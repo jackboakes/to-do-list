@@ -16,7 +16,7 @@ function createItem(item) {
     return itemTitle;
 }
 
-function createSubTask(subTask, onAdd, onRemove) {
+function createSubTask(subTask, onAdd, onUp, onDown, onRemove) {
     const taskTitle = document.createElement("h2");
     taskTitle.textContent = subTask.title;
     taskTitle.classList.add("task-panel-task-title");
@@ -41,6 +41,8 @@ function createSubTask(subTask, onAdd, onRemove) {
     newSubTask.classList.add("task-panel-task");
 
     add.addEventListener("click", () => onAdd(itemContainer));
+    up.addEventListener("click", onUp);
+    down.addEventListener("click", onDown);
     remove.addEventListener("click", onRemove);
 
     taskTitleRow.append(taskTitle, iconList);
@@ -83,6 +85,14 @@ function createTaskPanel(task) {
                         PubSub.publish(EVENTS.SUBTASK_ITEM_ADD, { task, subTask, title: itemTitle });
                     },
                 });
+            },
+            () => {
+                const direction = "up";
+                PubSub.publish(EVENTS.SUBTASK_MOVE, { direction, task, subTask });
+            },
+            () => {
+                const direction = "down";
+                PubSub.publish(EVENTS.SUBTASK_MOVE, { direction, task, subTask });
             },
             () => {
                 PubSub.publish(EVENTS.SUBTASK_REMOVE, { task, subTask });
