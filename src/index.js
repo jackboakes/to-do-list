@@ -90,6 +90,12 @@ function initialise() {
             mainPanel.replaceChildren();
         }
     });
+
+    PubSub.subscribe(EVENTS.SUBKTASK_ADD, (msg, { task, title }) => {
+        task.addSubTask(title);
+        mainPanel.replaceChildren(createTaskPanel(task));
+        document.querySelector(".side-bar").replaceWith(createSideBar());
+    });
 }
 
 initialise();

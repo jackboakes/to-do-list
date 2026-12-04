@@ -25,10 +25,10 @@ function createSubTask(subTask, onAdd, onUp, onDown, onRemove) {
     const taskTitleRow = document.createElement("div");
     taskTitleRow.classList.add("task-panel-subtask-title-row");
 
-    const add = createIconButton(addIcon, "Add Item", "Add Item...");
-    const up = createIconButton(upIcon, "Move Up");
-    const down = createIconButton(downIcon, "Move Down");
-    const remove = createIconButton(removeIcon, "Remove Subtask");
+    const add = createIconButton({ iconSrc: addIcon, label: "Add Item", tooltip: "Add Item..."});
+    const up = createIconButton({ iconSrc: upIcon, label: "Move Up" });
+    const down = createIconButton({ iconSrc: downIcon, label: "Move Down"});
+    const remove = createIconButton({ iconSrc: removeIcon, label: "Remove Subtask"});
 
     const iconList = document.createElement("div");
     iconList.classList.add("task-panel-icon-list");
@@ -56,18 +56,34 @@ function createTaskPanel(task) {
     const title = document.createElement("h1");
     title.textContent = task.title;
 
-    const trash = createIconButton(trashIcon, "Delete Task");
+    const add = createIconButton({ iconSrc: addIcon, size: "large", label:"Add Subtask..." });
+    const trash = createIconButton({ iconSrc: trashIcon, size: "large", label:"Delete Task" });
     trash.addEventListener("click", () =>{
         PubSub.publish(EVENTS.TASK_REMOVE, { task });
     });
 
+    const iconList = document.createElement("div");
+    iconList.classList.add("task-panel-icon-list");
+    iconList.append(add, trash);
+
     const titleRow = document.createElement("div");
     titleRow.classList.add("task-panel-title-row");
-    titleRow.append(title, trash);
+    titleRow.append(title, iconList);
 
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
     taskPanel.append(titleRow);
+
+    add.addEventListener("click", () => {
+        createInlineTextInput({
+            placeholder: "New Subtask...",
+            className: "task-panel-subtask-input",
+            mount: form => taskPanel.appendChild(form),
+            onSubmit: title => {
+                PubSub.publish(EVENTS.SUBKTASK_ADD, { task, title });
+            },
+        });
+    });
 
     if (task.description === "") {
         createInlineTextArea({

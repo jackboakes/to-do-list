@@ -8,6 +8,11 @@
     width: fit-content;
 }
 
+.icon-btn-large img {
+    width: 24px;
+    height: 24px;
+}
+
 .icon-btn::before {
     background-color: var(--blue-accent);
     box-shadow: none;

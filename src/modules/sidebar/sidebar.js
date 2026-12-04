@@ -12,7 +12,7 @@ function createTaskFolder(taskFolder) {
     folderTitle.textContent = taskFolder.title;
     folderTitle.classList.add("task-folder-title");
 
-    const add = createIconButton(addIcon, "Add Task", "Add Task...");
+    const add = createIconButton({ iconSrc: addIcon, label: "Add Task", tooltip: "Add Task..." });
 
     const taskFolderRow = document.createElement("div");
     taskFolderRow.classList.add("task-folder-row");
