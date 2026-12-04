@@ -1,4 +1,5 @@
 import "./inlinefield.css";
+
 function createInlineField({ control, className, mount, onSubmit, keepOpenWhenEmpty }) {
     const form = document.createElement("form");
     if (className) form.classList.add(className);
@@ -76,4 +77,24 @@ function createInlineTextArea({ placeholder, className, mount, onSubmit }) {
     return form;
 }
 
-export { createInlineTextInput, createInlineTextArea };
+function createInlineDateInput({ className, mount, onSubmit, min, max, value }) {
+    const input = document.createElement("input");
+    input.type = "date";
+    if (min) input.min = min;
+    if (max) input.max = max;
+    if (value) input.value = value;
+
+    const { form } = createInlineField({
+        control: input,
+        className,
+        mount,
+        onSubmit,
+        keepOpenWhenEmpty: false,
+    });
+
+    input.showPicker();
+
+    return form;
+}
+
+export { createInlineTextInput, createInlineTextArea, createInlineDateInput, };

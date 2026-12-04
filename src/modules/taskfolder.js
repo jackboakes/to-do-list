@@ -27,6 +27,7 @@ class Task {
     title;
     description;
     subTasks = [];
+    date = "";
     constructor(title, description) {
         this.id = crypto.randomUUID();
         this.title = title;
@@ -52,6 +53,10 @@ class Task {
 
             [this.subTasks[idx], this.subTasks[target]] = [this.subTasks[target], this.subTasks[idx]];
         }
+    }
+
+    setDate(newDate) {
+        this.date = newDate;
     }
 }
 

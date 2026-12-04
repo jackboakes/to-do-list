@@ -8,6 +8,7 @@ const EVENTS = {
     TASK_REMOVE: "task:remove",
     TASK_SELECT: "task:select",
     TASK_DESCRIPTION_SET: "task-description:set",
+    TASK_DATE_SET: "task-date:set",
     SUBKTASK_ADD: "subtask:add",
     SUBTASK_MOVE: "subtask:move",
     SUBTASK_REMOVE: "subtask:remove",

@@ -4,10 +4,11 @@ import removeIcon from "../../icons/remove_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz2
 import upIcon from "../../icons/keyboard_arrow_up_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import downIcon from "../../icons/keyboard_arrow_down_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import trashIcon from "../../icons/delete_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg";
+import dateIcon from "../../icons/calendar_today_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 
 import { EVENTS } from "../state.js";
 import { createIconButton } from "../iconbutton/iconbutton.js";
-import { createInlineTextInput, createInlineTextArea } from "../inlinefield/inlinefield.js";
+import { createInlineTextInput, createInlineTextArea, createInlineDateInput } from "../inlinefield/inlinefield.js";
 import PubSub from 'pubsub-js';
 
 function createItem(item) {
@@ -66,13 +67,42 @@ function createTaskPanel(task) {
     iconList.classList.add("task-panel-icon-list");
     iconList.append(add, trash);
 
-    const titleRow = document.createElement("div");
-    titleRow.classList.add("task-panel-title-row");
-    titleRow.append(title, iconList);
+    const dueDate = document.createElement("div");
+    dueDate.classList.add("task-panel-due-date");
 
+    const dueDateIcon = createIconButton({iconSrc: dateIcon, label: "Set Due Date..."});
+    const dueDateText = document.createElement("p");
+    if(task.date === "") {
+        dueDateText.innerText = "Set Due Date...";
+    } else {
+        dueDateText.innerText = task.date;
+    }
+
+    dueDate.append(dueDateIcon, dueDateText);
+
+    dueDateIcon.addEventListener("click", () => {
+        dueDateText.remove();
+        createInlineDateInput({
+            className: "task-panel-date-input",
+            value: task.date,
+            mount: form => dueDate.appendChild(form),
+            onSubmit: date => {
+                PubSub.publish(EVENTS.TASK_DATE_SET, { task, date });
+            },
+        });
+    });
+
+    const dateIconRow = document.createElement("div");
+    dateIconRow.classList.add("task-panel-icon-row");
+    dateIconRow.append(dueDate, iconList);
+
+    const taskMeta = document.createElement("div");
+    taskMeta.classList.add("task-panel-meta");
+    taskMeta.append(dateIconRow, title);
+    
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
-    taskPanel.append(titleRow);
+    taskPanel.appendChild(taskMeta);
 
     add.addEventListener("click", () => {
         createInlineTextInput({
@@ -88,7 +118,7 @@ function createTaskPanel(task) {
     if (task.description === "") {
         createInlineTextArea({
             placeholder: "Add a description...",
-            mount: form => taskPanel.appendChild(form),
+            mount: form => taskMeta.appendChild(form),
             onSubmit: description => {
                 PubSub.publish(EVENTS.TASK_DESCRIPTION_SET, { task, description });
             },
@@ -97,7 +127,7 @@ function createTaskPanel(task) {
     else {
         const description = document.createElement("p");
         description.textContent = task.description;
-        taskPanel.appendChild(description);
+        taskMeta.appendChild(description);
     }
 
     task.subTasks.forEach(subTask => {

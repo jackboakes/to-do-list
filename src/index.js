@@ -96,6 +96,11 @@ function initialise() {
         mainPanel.replaceChildren(createTaskPanel(task));
         document.querySelector(".side-bar").replaceWith(createSideBar());
     });
+
+    PubSub.subscribe(EVENTS.TASK_DATE_SET, (msg, { task, date }) => {
+        task.setDate(date);
+        mainPanel.replaceChildren(createTaskPanel(task));
+    });
 }
 
 initialise();

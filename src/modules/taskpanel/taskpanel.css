@@ -17,9 +17,15 @@
     margin-top: 50px;
 }
 
-.task-panel-title-row {
+.task-panel-icon-row {
     display: flex;
     justify-content: space-between;
+    min-height: 38px;
+    align-items: center;
+}
+
+.task-panel-icon-row p {
+    margin-left: 5px;
 }
 
 .task-panel-subtask-title-row {
@@ -39,6 +45,14 @@
 .task-panel-subtask-input {
     margin-top: 50px;
     border-bottom: solid 1px white;
-        padding-bottom: 5px;
+    padding-bottom: 5px;
     margin-bottom: 5px;
+}
+
+.task-panel-due-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-weight: 600;
 }
