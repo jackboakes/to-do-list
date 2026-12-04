@@ -3,6 +3,7 @@ import addIcon from "../../icons/add_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg"
 import removeIcon from "../../icons/remove_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import upIcon from "../../icons/keyboard_arrow_up_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
 import downIcon from "../../icons/keyboard_arrow_down_18dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
+import trashIcon from "../../icons/delete_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg";
 
 import { EVENTS } from "../state.js";
 import { createIconButton } from "../iconbutton/iconbutton.js";
@@ -22,7 +23,7 @@ function createSubTask(subTask, onAdd, onUp, onDown, onRemove) {
     taskTitle.classList.add("task-panel-task-title");
 
     const taskTitleRow = document.createElement("div");
-    taskTitleRow.classList.add("task-panel-task-title-row");
+    taskTitleRow.classList.add("task-panel-subtask-title-row");
 
     const add = createIconButton(addIcon, "Add Item", "Add Item...");
     const up = createIconButton(upIcon, "Move Up");
@@ -55,9 +56,18 @@ function createTaskPanel(task) {
     const title = document.createElement("h1");
     title.textContent = task.title;
 
+    const trash = createIconButton(trashIcon, "Delete Task");
+    trash.addEventListener("click", () =>{
+        PubSub.publish(EVENTS.TASK_REMOVE, { task });
+    });
+
+    const titleRow = document.createElement("div");
+    titleRow.classList.add("task-panel-title-row");
+    titleRow.append(title, trash);
+
     const taskPanel = document.createElement("div");
     taskPanel.classList.add("task-panel");
-    taskPanel.append(title);
+    taskPanel.append(titleRow);
 
     if (task.description === "") {
         createInlineTextArea({

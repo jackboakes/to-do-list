@@ -17,7 +17,12 @@
     margin-top: 50px;
 }
 
-.task-panel-task-title-row {
+.task-panel-title-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.task-panel-subtask-title-row {
     display: flex;
     justify-content: space-between;
     font-weight: 600;

@@ -5,6 +5,7 @@ const state = {
 const EVENTS = {
     FOLDER_ADD: "folder:add",
     TASK_ADD: "task:add",
+    TASK_REMOVE: "task:remove",
     TASK_SELECT: "task:select",
     TASK_DESCRIPTION_SET: "task-description:set",
     SUBTASK_ITEM_ADD: "subtask-item:add",

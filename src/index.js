@@ -67,6 +67,29 @@ function initialise() {
         task.moveSubTask(subTask.id, direction);
         mainPanel.replaceChildren(createTaskPanel(task));
     });
+
+    PubSub.subscribe(EVENTS.TASK_REMOVE, (msg, { task }) => {
+        let nextTask = null;
+
+        state.taskFolders.forEach(folder => {
+            if (folder.tasks.includes(task)) {
+                folder.removeTask(task.id);
+                nextTask = folder.tasks[0] || null;
+            }
+        });
+
+        if (!nextTask) {
+            const nextFolder = state.taskFolders.find(folder => !folder.empty());
+            nextTask = nextFolder?.tasks[0] || null;
+        }
+
+        document.querySelector(".side-bar").replaceWith(createSideBar());
+        if (nextTask) {
+            mainPanel.replaceChildren(createTaskPanel(nextTask));
+        } else {
+            mainPanel.replaceChildren();
+        }
+    });
 }
 
 initialise();

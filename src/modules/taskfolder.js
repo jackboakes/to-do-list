@@ -68,6 +68,14 @@ class TaskFolder {
         this.tasks.push(task);
         return task;
     }
+
+    removeTask(id) {
+        this.tasks = this.tasks.filter(task => task.id !== id);
+    }
+
+    empty() {
+        return (this.tasks.length < 1);
+    }
 }
 
 
